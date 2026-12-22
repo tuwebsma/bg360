@@ -166,23 +166,28 @@ document.addEventListener('DOMContentLoaded', () => {
     btnModeFlexi?.addEventListener("click", () => switchPricingMode("flexi"));
     btnModeOnline?.addEventListener("click", () => switchPricingMode("online"));
 
-    // Pulso inicial luminoso en el selector al hacer scroll hasta la sección de tarifas
+    // Pulso inicial consecutivo (1º -> 2º -> 3º) una sola vez al hacer scroll hasta las tabs
     const segmentedControl = document.getElementById("segmentedControl");
     if (segmentedControl && 'IntersectionObserver' in window) {
+        const stopPulseOnce = () => segmentedControl.classList.remove('pulse-once');
+
         const segmentedObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     segmentedControl.classList.add('pulse-once');
+
                     segmentedControl.addEventListener('animationend', (e) => {
-                        if (e.animationName === 'segmentedActivePulse') {
-                            segmentedControl.classList.remove('pulse-once');
+                        if (e.target === btnModeOnline) {
+                            stopPulseOnce();
                         }
                     });
+
                     observer.unobserve(segmentedControl);
                 }
             });
         }, { threshold: 0.35 });
 
+        segmentedControl.addEventListener('click', stopPulseOnce, { once: true });
         segmentedObserver.observe(segmentedControl);
     }
 
