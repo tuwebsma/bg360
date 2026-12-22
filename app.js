@@ -166,6 +166,26 @@ document.addEventListener('DOMContentLoaded', () => {
     btnModeFlexi?.addEventListener("click", () => switchPricingMode("flexi"));
     btnModeOnline?.addEventListener("click", () => switchPricingMode("online"));
 
+    // Pulso inicial luminoso en el selector al hacer scroll hasta la sección de tarifas
+    const segmentedControl = document.getElementById("segmentedControl");
+    if (segmentedControl && 'IntersectionObserver' in window) {
+        const segmentedObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    segmentedControl.classList.add('pulse-once');
+                    segmentedControl.addEventListener('animationend', (e) => {
+                        if (e.animationName === 'segmentedActivePulse') {
+                            segmentedControl.classList.remove('pulse-once');
+                        }
+                    });
+                    observer.unobserve(segmentedControl);
+                }
+            });
+        }, { threshold: 0.35 });
+
+        segmentedObserver.observe(segmentedControl);
+    }
+
 
     // 5. SMOOTH SCROLL PARA ENLACES INTERNOS (e.g. #inscripcion)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

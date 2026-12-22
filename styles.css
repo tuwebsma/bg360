@@ -987,46 +987,167 @@ textarea {
 /* SEGMENTED CONTROL */
 .segmented-control-wrapper {
     display: flex;
-    justify-content: center;
-    margin: 2.5rem 0 1rem 0;
+    flex-direction: column;
+    align-items: center;
+    margin: 2.5rem 0 0 0;
     width: 100%;
 }
 
-.segmented-control {
+.segmented-control-hint {
     display: inline-flex;
-    background: rgba(14, 18, 26, 0.85);
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-subheadings);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    text-align: center;
+    margin-bottom: 0.9rem;
+}
+
+.segmented-control-hint .hint-arrow {
+    display: inline-block;
+    font-size: 1.05em;
+    line-height: 1;
+    animation: hintBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+.segmented-control {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    background:
+        linear-gradient(#1E2430, #1E2430) padding-box,
+        linear-gradient(90deg, rgba(56, 239, 125, 0.72), rgba(0, 229, 255, 0.6)) border-box;
     padding: 6px;
     border-radius: 50px;
-    border: 1px solid var(--border-glass);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 2px solid transparent;
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 26px rgba(34, 197, 94, 0.22),
+        0 0 14px rgba(0, 229, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    max-width: 700px;
+    max-width: 740px;
     width: 100%;
     gap: 6px;
 }
 
+.segmented-shimmer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.segmented-shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 30%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(56, 239, 125, 0.16) 65%,
+        transparent 100%
+    );
+    transform: translateX(-140%);
+    animation: segmentedShimmer 5s ease-in-out infinite;
+}
+
+@keyframes segmentedShimmer {
+    0% {
+        transform: translateX(-140%);
+    }
+    28% {
+        transform: translateX(360%);
+    }
+    100% {
+        transform: translateX(360%);
+    }
+}
+
 .segmented-btn {
+    position: relative;
+    z-index: 1;
     flex: 1;
-    padding: 0.85rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
     border: none;
     border-radius: 50px;
     background: transparent;
-    color: var(--text-secondary);
+    color: #E5E7EB;
     font-family: var(--font-subheadings);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition:
+        color var(--transition-normal),
+        background-color var(--transition-normal),
+        transform var(--transition-fast),
+        box-shadow var(--transition-normal);
     text-align: center;
     outline: none;
     user-select: none;
     white-space: nowrap;
 }
 
-.segmented-btn:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.05);
+.segmented-btn i {
+    font-size: 0.95em;
+    opacity: 0.92;
+}
+
+.segmented-btn:not(:last-of-type)::after {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 54%;
+    background: rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.segmented-btn.active::after,
+.segmented-btn:not(.active):hover::after,
+.segmented-btn:has(+ .segmented-btn.active)::after,
+.segmented-btn:has(+ .segmented-btn:not(.active):hover)::after {
+    opacity: 0;
+}
+
+.segmented-btn:not(.active):hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    transform: scale(1.03);
+}
+
+.segmented-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-cyan);
 }
 
 /* ESTADO ACTIVO*/
@@ -1034,7 +1155,43 @@ textarea {
     background: var(--bg360-green);
     color: #060608 !important;
     font-weight: 800;
-    box-shadow: 0 0 22px var(--bg360-green-glow);
+    box-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
+}
+
+.segmented-btn.active i {
+    opacity: 1;
+}
+
+@keyframes segmentedActivePulse {
+    0%,
+    100% {
+        box-shadow: 0 0 24px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(56, 239, 125, 0);
+        transform: scale(1);
+    }
+    25% {
+        box-shadow: 0 0 34px rgba(56, 239, 125, 0.75), 0 0 0 5px rgba(56, 239, 125, 0.35);
+        transform: scale(1.025);
+    }
+    50% {
+        box-shadow: 0 0 24px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(56, 239, 125, 0);
+        transform: scale(1);
+    }
+    75% {
+        box-shadow: 0 0 34px rgba(56, 239, 125, 0.72), 0 0 0 5px rgba(0, 229, 255, 0.28);
+        transform: scale(1.02);
+    }
+}
+
+.segmented-control.pulse-once .segmented-btn.active {
+    animation: segmentedActivePulse 2.4s ease-in-out 0.2s 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .segmented-control-hint .hint-arrow,
+    .segmented-shimmer::after,
+    .segmented-control.pulse-once .segmented-btn.active {
+        animation: none;
+    }
 }
 
 /* CONTENEDOR GRUPOS */
@@ -2487,14 +2644,26 @@ textarea {
 }
 @media (max-width:640px){
 
+    .segmented-control-hint{
+        font-size: 11.5px;
+    }
+
     .segmented-control{
         padding:4px;
         gap:4px;
     }
 
     .segmented-btn{
-        font-size:.75rem;
-        padding:.7rem .3rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size:.72rem;
+        line-height: 1.15;
+        padding:.65rem .35rem;
+        white-space: normal;
+    }
+
+    .segmented-btn:not(:last-of-type)::after{
+        right: -2.5px;
     }
 
 }

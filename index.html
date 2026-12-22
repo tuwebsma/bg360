@@ -435,283 +435,301 @@
                 <span class="section-subtitle">Planes de Membresía</span>
                 <h2 class="section-title">TARIFAS Y ABONOS</h2>
                 <div class="divider"></div>
-                <p class="section-description">Elegí la modalidad que mejor se adapte a tu ritmo. Todos los planes
-                    mensuales cuentan con entrenamiento planificado y acompañamiento directo.</p>
+                <p class="section-description">Elegí la modalidad que mejor se adapte a tu ritmo y objetivos.</p>
 
                 <!-- Segmented Control de Planes -->
-                <div class="segmented-control" id="segmentedControl">
-                    <button type="button" class="segmented-btn active" id="btnModeMensual" data-mode="mensual">
-                        Planes Mensuales
-                    </button>
+                <div class="segmented-control-wrapper">
+                    <p class="segmented-control-hint">
+                        <span class="hint-arrow" aria-hidden="true">👇</span>
+                        <span>ELEGÍ UNA CATEGORÍA PARA VER LOS PRECIOS</span>
+                    </p>
+                    <div class="segmented-control" id="segmentedControl">
+                        <span class="segmented-shimmer" aria-hidden="true"></span>
+                        <button type="button" class="segmented-btn active" id="btnModeMensual" data-mode="mensual">
+                            <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                            <span>Planes Mensuales</span>
+                        </button>
 
-                    <button type="button" class="segmented-btn" id="btnModeFlexi" data-mode="flexi">
-                        Flexi Pass
-                    </button>
+                        <button type="button" class="segmented-btn" id="btnModeFlexi" data-mode="flexi">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                            <span>Flexi Pass</span>
+                        </button>
 
-                    <button type="button" class="segmented-btn" id="btnModeOnline" data-mode="online">
-                        Entrenamiento Online
-                    </button>
-                </div>
-            </div>
-
-            <!-- CARDS CONTAINER-->
-            <div class="pricing-cards-wrapper" id="pricingCardsWrapper">
-
-                <!-- GRUPO 1: PLANES MENSUALES -->
-                <div class="pricing-group active" id="groupMensual">
-                    <div class="pricing-grid">
-
-                        <!-- 1 vez por semana -->
-                        <div class="price-card glass-card">
-                            <div class="card-header">
-                                <h3>1 vez por semana</h3>
-                                <p class="card-desc">Ideal para complementar otras disciplinas deportivas.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">95.000</span>
-                                <span class="period">/ mes</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> 1 clase semanal (4 a 5 al mes)</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                        <!-- 2 veces por semana -->
-                        <div class="price-card glass-card">
-                            <div class="card-header">
-                                <h3>2 veces por semana</h3>
-                                <p class="card-desc">Frecuencia recomendada para ganancia de fuerza y salud.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">118.000</span>
-                                <span class="period">/ mes</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> 2 clases semanales (8 a 9 al mes)</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                        <!-- 3 veces por semana -->
-                        <div class="price-card glass-card">
-                            <div class="card-header">
-                                <h3>3 veces por semana</h3>
-                                <p class="card-desc">Progresión sólida y adaptaciones continuas de rendimiento.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">145.000</span>
-                                <span class="period">/ mes</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> 3 clases semanales (12 a 13 al mes)</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                        <!-- 4 o más veces por semana -->
-                        <div class="price-card glass-card">
-                            <div class="card-header">
-                                <h3>4+ veces por semana</h3>
-                                <p class="card-desc">Pase libre completo para atletas y entrenamiento intensivo.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">166.000</span>
-                                <span class="period">/ mes</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> Pase libre (4 o más días/semana)</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
+                        <button type="button" class="segmented-btn" id="btnModeOnline" data-mode="online">
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                            <span>Entrenamiento Online</span>
+                        </button>
                     </div>
                 </div>
-
-                <!-- GRUPO 2: FLEXI PASS -->
-                <div class="pricing-group" id="groupFlexi">
-                    <div class="flexi-grid">
-
-                        <!-- Flexi Pass 2 clases -->
-                        <div class="price-card glass-card flexi-card">
-                            <div class="card-header">
-                                <h3>Flexi Pass (2 Clases)</h3>
-                                <p class="card-desc">Pases sueltos con máxima flexibilidad horaria.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">56.000</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> Pack de 2 clases individuales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                        <!-- Flexi Pass 3 clases -->
-                        <div class="price-card glass-card flexi-card">
-                            <div class="card-header">
-                                <h3>Flexi Pass (3 Clases)</h3>
-                                <p class="card-desc">Ideal para estadías temporales o agendas variables.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">70.000</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> Pack de 3 clases individuales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                        <!-- Flexi Pass 4 clases -->
-                        <div class="price-card glass-card flexi-card">
-                            <div class="card-header">
-                                <h3>Flexi Pass (4 Clases)</h3>
-                                <p class="card-desc">Entrenamiento flexible de acuerdo a tu disponibilidad.</p>
-                            </div>
-                            <div class="card-price">
-                                <span class="currency">$</span>
-                                <span class="amount">85.000</span>
-                            </div>
-                            <ul class="card-features">
-                                <li><i class="fa-solid fa-circle-check"></i> Pack de 4 clases individuales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit</li>
-                            </ul>
-                            <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
-                        </div>
-
-                    </div>
                 </div>
-                <!-- GRUPO 3: ENTRENAMIENTO ONLINE -->
-                <div class="pricing-group" id="groupOnline">
-                    <div class="online-grid">
 
-                        <div class="price-card glass-card featured-online">
 
-                            <div class="card-header">
-                                <h3>Entrenamiento Online</h3>
-                                <p class="card-desc">
-                                    Planificación 100% personalizada para entrenar desde cualquier lugar,
-                                    con seguimiento permanente y acompañamiento de nuestro equipo.
-                                </p>
-                            </div>
+                <!-- CARDS CONTAINER-->
+                <div class="pricing-cards-wrapper" id="pricingCardsWrapper">
 
-                            <div class="online-steps">
-                                <h4>¿Cómo funciona?</h4>
+                    <!-- GRUPO 1: PLANES MENSUALES -->
+                    <div class="pricing-group active" id="groupMensual">
+                        <div class="pricing-grid">
 
-                                <div class="step">
-                                    <span>1</span>
-                                    <div>
-                                        <strong>Entrevista inicial</strong>
-                                        <p>Conocemos tus objetivos, experiencia, disponibilidad y equipamiento.</p>
-                                    </div>
+                            <!-- 1 vez por semana -->
+                            <div class="price-card glass-card">
+                                <div class="card-header">
+                                    <h3>1 vez por semana</h3>
+                                    <p class="card-desc">Ideal para complementar otras disciplinas deportivas.</p>
                                 </div>
-
-                                <div class="step">
-                                    <span>2</span>
-                                    <div>
-                                        <strong>Plan personalizado</strong>
-                                        <p>Recibís una planificación mensual adaptada a vos y a tu progreso.</p>
-                                    </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">100.000</span>
+                                    <span class="period">/ mes</span>
                                 </div>
-
-                                <div class="step">
-                                    <span>3</span>
-                                    <div>
-                                        <strong>Seguimiento continuo</strong>
-                                        <p>Comunicación permanente para resolver dudas y ajustar el entrenamiento cuando
-                                            sea necesario.</p>
-                                    </div>
-                                </div>
-
-                                <div class="step">
-                                    <span>4</span>
-                                    <div>
-                                        <strong>Reuniones de seguimiento</strong>
-                                        <p>Evaluamos avances y realizamos los ajustes necesarios para seguir
-                                            progresando.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="online-benefits">
-                                <h4>Incluye</h4>
-
                                 <ul class="card-features">
-                                    <li><i class="fa-solid fa-circle-check"></i> Planificación mensual personalizada.
-                                    </li>
-                                    <li><i class="fa-solid fa-circle-check"></i> Seguimiento y comunicación permanente.
-                                    </li>
-                                    <li><i class="fa-solid fa-circle-check"></i> Ajustes según tu evolución.</li>
-
+                                    <li><i class="fa-solid fa-circle-check"></i> 1 clase semanal (4 a 5 al mes)</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
                                 </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
                             </div>
 
-                            <a href="https://wa.me/5492944824123" class="btn btn-primary btn-block">
-                                Consultanos
-                            </a>
+                            <!-- 2 veces por semana -->
+                            <div class="price-card glass-card">
+                                <div class="card-header">
+                                    <h3>2 veces por semana</h3>
+                                    <p class="card-desc">Frecuencia recomendada para ganancia de fuerza y salud.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">126.000</span>
+                                    <span class="period">/ mes</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> 2 clases semanales (8 a 9 al mes)</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
+
+                            <!-- 3 veces por semana -->
+                            <div class="price-card glass-card">
+                                <div class="card-header">
+                                    <h3>3 veces por semana</h3>
+                                    <p class="card-desc">Progresión sólida y adaptaciones continuas de rendimiento.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">155.000</span>
+                                    <span class="period">/ mes</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> 3 clases semanales (12 a 13 al mes)
+                                    </li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
+
+                            <!-- 4 o más veces por semana -->
+                            <div class="price-card glass-card">
+                                <div class="card-header">
+                                    <h3>4+ veces por semana</h3>
+                                    <p class="card-desc">Pase libre completo para atletas y entrenamiento intensivo.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">177.000</span>
+                                    <span class="period">/ mes</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> Pase libre (4 o más días/semana)</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Entrenamiento planificado</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Seguimiento general incluido</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Ajustes individuales incluidos</li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
 
                         </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- BLOQUE INFORMATIVO OPEN BOX -->
-            <div class="open-box-banner glass-card fade-in-up">
-                <div class="open-box-icon"><i class="fa-solid fa-dumbbell"></i></div>
-                <div class="open-box-content">
-                    <h4>OPEN BOX</h4>
-                    <p>Consultar por modalidad OPEN BOX para uso libre de instalaciones e instrumental de fuerza.</p>
-                </div>
-            </div>
-
-            <!-- OTROS SERVICIOS -->
-            <div class="other-services-container section-padding-top fade-in-up">
-                <div class="other-services-grid">
-                    <div class="service-card glass-card">
-                        <div class="service-icon"><i class="fa-solid fa-user-check"></i></div>
-                        <h4>Clase de Prueba</h4>
-                        <div class="service-price">$30.000</div>
-                        <p>Evaluación técnica inicial, recorrido por las instalaciones y clase guiada con coach
-                            certificado.</p>
-                        <a href="#inscripcion" class="btn btn-secondary btn-sm">Asociarme</a>
                     </div>
 
-                    <div class="service-card glass-card">
-                        <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                        <h4>Planificación Personalizada</h4>
-                        <div class="service-price">$54.000 <span>/ mes</span></div>
-                        <p>Programa digital a distancia con soporte constante en Telegram para entrenar en cualquier
-                            gimnasio del mundo.</p>
-                        <a href="#inscripcion" class="btn btn-secondary btn-sm">Asociarme</a>
+                    <!-- GRUPO 2: FLEXI PASS -->
+                    <div class="pricing-group" id="groupFlexi">
+                        <div class="flexi-grid">
+
+                            <!-- Flexi Pass 2 clases -->
+                            <div class="price-card glass-card flexi-card">
+                                <div class="card-header">
+                                    <h3>Flexi Pass (2 Clases)</h3>
+                                    <p class="card-desc">Pases sueltos con máxima flexibilidad horaria.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">56.000</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> Pack de 2 clases individuales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit
+                                    </li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
+
+                            <!-- Flexi Pass 3 clases -->
+                            <div class="price-card glass-card flexi-card">
+                                <div class="card-header">
+                                    <h3>Flexi Pass (3 Clases)</h3>
+                                    <p class="card-desc">Ideal para estadías temporales o agendas variables.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">70.000</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> Pack de 3 clases individuales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit
+                                    </li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
+
+                            <!-- Flexi Pass 4 clases -->
+                            <div class="price-card glass-card flexi-card">
+                                <div class="card-header">
+                                    <h3>Flexi Pass (4 Clases)</h3>
+                                    <p class="card-desc">Entrenamiento flexible de acuerdo a tu disponibilidad.</p>
+                                </div>
+                                <div class="card-price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">85.000</span>
+                                </div>
+                                <ul class="card-features">
+                                    <li><i class="fa-solid fa-circle-check"></i> Pack de 4 clases individuales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Sin horarios fijos semanales</li>
+                                    <li><i class="fa-solid fa-circle-check"></i> Reserva de turnos vía app Sigue Fit
+                                    </li>
+                                </ul>
+                                <a href="#inscripcion" class="btn btn-primary btn-block">Asociarme</a>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- GRUPO 3: ENTRENAMIENTO ONLINE -->
+                    <div class="pricing-group" id="groupOnline">
+                        <div class="online-grid">
+
+                            <div class="price-card glass-card featured-online">
+
+                                <div class="card-header">
+                                    <h3>Entrenamiento Online</h3>
+                                    <p class="card-desc">
+                                        Planificación 100% personalizada para entrenar desde cualquier lugar,
+                                        con seguimiento permanente y acompañamiento de nuestro equipo.
+                                    </p>
+                                </div>
+
+                                <div class="online-steps">
+                                    <h4>¿Cómo funciona?</h4>
+
+                                    <div class="step">
+                                        <span>1</span>
+                                        <div>
+                                            <strong>Entrevista inicial</strong>
+                                            <p>Conocemos tus objetivos, experiencia, disponibilidad y equipamiento.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span>2</span>
+                                        <div>
+                                            <strong>Plan personalizado</strong>
+                                            <p>Recibís una planificación mensual adaptada a vos y a tu progreso.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span>3</span>
+                                        <div>
+                                            <strong>Seguimiento continuo</strong>
+                                            <p>Comunicación permanente para resolver dudas y ajustar el entrenamiento
+                                                cuando
+                                                sea necesario.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="step">
+                                        <span>4</span>
+                                        <div>
+                                            <strong>Reuniones de seguimiento</strong>
+                                            <p>Evaluamos avances y realizamos los ajustes necesarios para seguir
+                                                progresando.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="online-benefits">
+                                    <h4>Incluye</h4>
+
+                                    <ul class="card-features">
+                                        <li><i class="fa-solid fa-circle-check"></i> Planificación mensual
+                                            personalizada.
+                                        </li>
+                                        <li><i class="fa-solid fa-circle-check"></i> Seguimiento y comunicación
+                                            permanente.
+                                        </li>
+                                        <li><i class="fa-solid fa-circle-check"></i> Ajustes según tu evolución.</li>
+
+                                    </ul>
+                                </div>
+
+                                <a href="https://wa.me/5492944824123" class="btn btn-primary btn-block">
+                                    Consultanos
+                                </a>
+
+                            </div>
+
+                        </div>
                     </div>
                 </div>
-            </div>
 
-        </div>
+                <!-- BLOQUE INFORMATIVO OPEN BOX -->
+                <div class="open-box-banner glass-card fade-in-up">
+                    <div class="open-box-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <div class="open-box-content">
+                        <h4>OPEN BOX</h4>
+                        <p>Consultar por modalidad OPEN BOX para uso libre de instalaciones e instrumental de fuerza.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- OTROS SERVICIOS -->
+                <div class="other-services-container section-padding-top fade-in-up">
+                    <div class="other-services-grid">
+                        <div class="service-card glass-card">
+                            <div class="service-icon"><i class="fa-solid fa-user-check"></i></div>
+                            <h4>Clase de Prueba</h4>
+                            <div class="service-price">$30.000</div>
+                            <p>Evaluación técnica inicial, recorrido por las instalaciones y clase guiada con coach
+                                certificado.</p>
+                            <a href="#inscripcion" class="btn btn-secondary btn-sm">Asociarme</a>
+                        </div>
+
+                        <div class="service-card glass-card">
+                            <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                            <h4>Planificación Personalizada</h4>
+                            <div class="service-price">$54.000 <span>/ mes</span></div>
+                            <p>Programa digital a distancia con soporte constante en Telegram para entrenar en cualquier
+                                gimnasio del mundo.</p>
+                            <a href="#inscripcion" class="btn btn-secondary btn-sm">Asociarme</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
     </section>
 
     <!-- NUESTRO ESPACIO SECTION -->
@@ -1014,14 +1032,21 @@
             <div class="container footer-bottom-layout">
                 <p>BG 360° Centro de Entrenamiento</p>
                 <span class="footer-credit">
-                    Hecho por 
-                    <a href="https://tuwebsma.github.io" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Tu Web SMA — Diseño Web &amp; Desarrollo Digital</a>
+                    Hecho por
+                    <a href="https://tuwebsma.github.io" target="_blank" rel="noopener noreferrer"
+                        class="footer-credit-link">Tu Web SMA — Diseño Web &amp; Desarrollo Digital</a>
                     &nbsp;•&nbsp;
-                    <a href="https://instagram.com/tuwebsma" target="_blank" rel="noopener noreferrer" class="footer-credit-link footer-instagram">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:3px;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>@tuwebsma
+                    <a href="https://instagram.com/tuwebsma" target="_blank" rel="noopener noreferrer"
+                        class="footer-credit-link footer-instagram">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align:-2px; margin-right:3px;">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>@tuwebsma
                     </a>
                 </span>
-                
+
             </div>
         </div>
     </footer>
